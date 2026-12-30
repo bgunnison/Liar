@@ -1,0 +1,5 @@
+if(NOT DEFINED OUTPUT_FILE)
+    message(FATAL_ERROR "OUTPUT_FILE is required")
+endif()
+string(TIMESTAMP BUILD_UTC "%Y-%m-%d %H:%M:%S UTC" UTC)
+file(WRITE "${OUTPUT_FILE}" "Liar 0.2.0\nBuilt: ${BUILD_UTC}\nConfiguration: ${CONFIG}\nBinary: ${BUNDLE_BINARY}\n")

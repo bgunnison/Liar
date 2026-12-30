@@ -1,0 +1,5 @@
+# Liar v0.2.0
+
+Independent eight-oscillator stereo VST3 instrument using the OverFilter/VSTGUI infrastructure. Individual 60 Hz–10 kHz Tune, ±100-cent Fine Tune, Loud, sine-to-triangle-to-square Wave (0% / 50% / 100%), outgoing Mod, Pan, manual E enable, MIDI trigger note, Attack and note-off Decay. Defaults: A2, B2, C2, D2, E2, F2, G2, A3 using Live note names. Green oscillator selection. Full 8×8 directed source-column/destination-row FM routing below the sliders, including self and cyclic routing. MIDI enables fixed-frequency oscillators without transposing them; E provides continuous drones. Stable automation IDs and version-1 patch compatibility. No LFOs, delay, drive or wet/dry processing. Unique Debug/Release plugin identities.
+
+The reference's paired controls are made independent per oscillator at the user's request. Latched E gates or MIDI attack/hold/decay envelopes replace touch contacts; the signal used for modulation follows the voice's waveform, loudness and gate, before stereo pan. This release makes no claim to model the hardware's exact nonlinear component behavior.

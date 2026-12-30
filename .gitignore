@@ -1,0 +1,15 @@
+/build/
+/.vs/
+__pycache__/
+*.pyc
+*.vst3/
+*.vst3.zip
+*.log
+*.pdb
+*.obj
+*.user
+
+# Local audition material and design/session notes
+/test Project/
+/docs/session_log.md
+/lyra-8-explained-loopop-transcript.txt
