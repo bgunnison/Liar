@@ -1,6 +1,6 @@
 # Liar
 
-Eight-oscillator drone synthesizer for Windows VST3 hosts. The UI and build foundation follow OverFilter. The voice section is inspired by the LYRA-8, with independent controls and an unrestricted modulation matrix. This is an original digital implementation, not a circuit-identical emulation or an official SOMA product.
+Eight-oscillator drone synthesizer for Windows VST3 hosts. The voice section is inspired by the LYRA-8, but with an unrestricted modulation matrix.
 
 Select oscillator **1–8** to edit **TUNE**, **FINE TUNE**, **LOUD**, **WAVE**, **MOD**, **PAN**, **ATTACK**, and **DECAY**. The selected oscillator button is green. A green **E** keeps that oscillator continuously enabled. With E off, the MIDI note assigned in the box below it triggers the oscillator: Attack fades in, the voice stays on while held, and Decay fades out after note-off. **M** mutes the complete output. New instances start with all eight E buttons off and every Loud at **0 dB**.
 
@@ -12,11 +12,11 @@ Select oscillator **1–8** to edit **TUNE**, **FINE TUNE**, **LOUD**, **WAVE**,
 - **PAN:** constant-power stereo position. Type `50% L`, `Center`, or `50% R` for exact positions. Modulation is tapped before panning.
 - **ATTACK / DECAY:** separate per-oscillator MIDI fade times, 1 ms–10 s. Defaults are 10 ms attack and 250 ms decay. Type `25 ms` or `0.5 s` for exact values. Decay starts when the last matching held note is released. Repeated notes restart attack from the current envelope level to avoid abrupt cuts. These controls do not fade a manually enabled E drone.
 
-Default MIDI trigger notes, in oscillator order: **A2, B2, C2, D2, E2, F2, G2, A3**. Note boxes accept names such as `C#3` or `Bb2`, or MIDI numbers 0–127. Naming follows Live: **C3 = MIDI 60**, so A2 = 57. Notes trigger the assigned oscillators without changing their tuning. MIDI on any of the 16 channels is accepted; overlapping notes are tracked until their matching note-offs. Transport stop releases MIDI-held voices, while E drones keep sounding.
+Default MIDI trigger notes, in oscillator order: **A2, B2, C2, D2, E2, F2, G2, A3**. Note boxes accept names such as `C#3` or `Bb2`, or MIDI numbers 0–127. Naming follows Ableton Live: **C3 = MIDI 60**, so A2 = 57. Notes trigger the assigned oscillators without changing their tuning. MIDI on any of the 16 channels is accepted; overlapping notes are tracked until their matching note-offs. Transport stop releases MIDI-held voices, while E drones keep sounding.
 
 The matrix is **column output → row input**. For example, column **2**, row **5** sends oscillator 2 into oscillator 5's frequency. Any number of cells can be enabled, including diagonal cells for self-modulation and reciprocal cells for feedback loops. The source must be sounding through E or MIDI, with Loud above minimum and Mod above zero. The destination must be sounding to hear its result. Start with low Mod levels and increase gradually.
 
-There are no LFO, delay, drive, wet/dry, tuning-mode, or spread controls. All 80 voice settings, 64 routing switches, and output mute are automatable and saved with the host project. Selecting a different oscillator does not redirect existing automation. Existing parameter IDs are preserved; v0.1 patches load with zero fine offset and the default note/envelope settings for the newly added controls. Switching voices/routes, moving sliders and muting use short ramps. The DSP uses 4× oversampling, band-limited waveform corrections, a stereo anti-alias filter, and 0.5 Hz DC removal to preserve low-frequency square-wave plateaus, with 24 samples of reported latency. Feedback loops read one previous internal sample consistently to avoid oscillator-order dependence.
+All 80 voice settings, 64 routing switches, and output mute are automatable and saved with the host project. Selecting a different oscillator does not redirect existing automation. Existing parameter IDs are preserved; v0.1 patches load with zero fine offset and the default note/envelope settings for the newly added controls. Switching voices/routes, moving sliders and muting use short ramps. The DSP uses 4× oversampling, band-limited waveform corrections, a stereo anti-alias filter, and 0.5 Hz DC removal to preserve low-frequency square-wave plateaus, with 24 samples of reported latency. Feedback loops read one previous internal sample consistently to avoid oscillator-order dependence.
 
 ## Build
 
@@ -33,6 +33,3 @@ After building, run `deploy.bat` to install both configurations into `C:\Program
 
 Alternatively, install the complete `Liar.vst3` directory into your normal VST3 folder. Add it as an instrument on a MIDI track. Use E for drones or play the assigned notes on that track. No input audio or second track is required.
 
-## References
-
-The supplied `lyra-8-explained-loopop-transcript.txt` and [SOMA's LYRA-8 manual](https://somasynths.com/wp-content/uploads/2020/11/LYRA-8_manual_Eng_V2_1.pdf) inform the triangle/square morph and sounding-voice cross-modulation behavior. No recording, performance, factory patch, or musical passage from the reference is included.
